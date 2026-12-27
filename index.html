@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Star Investigator | Registration review</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f42;--muted:#4d6370;--rule:#cbd8da;--teal:#00695e;--warm:#96480a;--mint:#e2f3ea}
+body{margin:0;background:#edf2f3;color:var(--ink);font:16px/1.45 'Segoe UI',Arial,sans-serif}
+main,.wrap{width:min(1120px,92%);margin:auto}
+header{color:white;background:#122e40}
+header .wrap,.line,.nav,.brand,.eyebrow,.pick,.group{display:flex;align-items:center;gap:12px}
+header .wrap,.line,.nav{justify-content:space-between}
+header .wrap{padding:17px 0}
+.brand{font-size:20px;font-weight:650;letter-spacing:-.5px}
+.eyebrow,dt,th,.tag,.serial{font-size:11px;letter-spacing:1.35px;font-weight:700;text-transform:uppercase}
+.tag{color:#b1f0da;letter-spacing:1.6px}
+h1,h2,p,dl,dd{margin:0}
+h1{font:normal clamp(32px,4vw,48px)/1.16 Georgia,serif;letter-spacing:-1.5px}
+h2{font-size:19px;letter-spacing:-.4px}
+.intro{padding:29px 0 21px}
+.intro p,.small,footer,dt,th{color:var(--muted)}
+.intro p{margin-top:7px}
+button,select{font:600 14px 'Segoe UI',Arial,sans-serif;padding:10px 13px;color:var(--ink);background:white;border:1px solid #a6b8bf;border-radius:6px;cursor:pointer;min-height:40px}
+button:hover,select:hover{border-color:var(--teal);background:#f2faf9}
+:focus-visible{outline:3px solid #208579;outline-offset:3px}
+.primary{color:white;background:var(--teal);border-color:var(--teal);padding:11px 16px;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.primary:hover{background:#064f4d}
+.nav{border-top:1px solid var(--rule);padding:16px 0}
+.pick{gap:6px}
+.nav label{font-weight:600;font-size:14px}
+.nav button{font-size:20px;padding:0 13px}
+.nav select{min-width:126px}
+.grid{display:grid;grid-template-columns:1fr 1fr;border-radius:12px;overflow:hidden;border:1px solid #bdcdd0;background:white;box-shadow:0 5px 16px #112f4105}
+.input,.report{padding:26px 29px;min-width:0}
+.input{background-color:#dce7e8;background-image:radial-gradient(#294d591b .85px,transparent 1px);background-size:8px 8px;border-right:1px solid var(--rule)}
+.eyebrow{color:var(--teal);margin-bottom:9px}
+.sheet{padding:22px 24px;margin:19px 3px 17px;background:#fffef8;box-shadow:0 1px 1px #28425830,0 7px 14px #213b5012;border:1px solid #a9babc;outline:1px solid #cad5ce;outline-offset:-8px}
+.serial{letter-spacing:1.1px;color:#496660}
+.sheet h2{font:normal 26px/1.3 Georgia,serif;margin:5px 0}
+.vehicle{display:block;width:100%;height:99px;color:#476861;margin:3px auto}
+.sheet dl,.facts{display:grid;grid-template-columns:1.15fr 1fr;gap:15px}
+.sheet dl{border-top:1px solid #b8c9c8;padding-top:14px}
+dd{font-size:16px;font-weight:600;margin-top:4px}
+.sheet dd,td:not(:first-child){font:600 17px/1.35 'Courier New',monospace;letter-spacing:.2px}
+.small,footer{font-size:14px;line-height:1.5}
+.small b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:14px 0 12px;text-align:left}
+th{font-size:10.5px;letter-spacing:1.15px;padding:5px 0}
+td{padding:12px 0;font-size:15px;border-top:1px solid var(--rule)}
+td:not(:first-child){font-size:15px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{color:var(--teal)}
+.changed{color:var(--warm);text-decoration:line-through;text-decoration-thickness:1px}
+.status{background:var(--mint);color:var(--teal);font-size:14px;border-left:3px solid currentColor;padding:10px 13px;margin:6px 0 20px;font-weight:600}
+.warn{background:#fff2de;color:var(--warm)}
+.facts{margin:12px 0 10px}
+.facts dd{font-size:15px}
+#policyNote{min-height:42px}
+.metrics{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:22px;padding:23px 0 22px}
+.stat{border-left:1px solid #c2d0d4;padding-left:24px}
+.stat strong{display:block;font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;letter-spacing:-1px}
+.stat span{color:var(--teal)}
+details{border-top:1px solid var(--rule);padding:13px 0}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}
+details p{margin:8px 0;max-width:90ch}
+footer{padding:14px 0 28px;border-top:1px solid var(--rule)}
+a{color:var(--teal)}
+.print{display:none}
+@media(max-width:940px){
+ .input,.report{padding:21px 19px}.sheet{padding:20px 16px}.sheet dd,td:not(:first-child){font-size:14px}
+ .intro{align-items:start}.group{gap:5px}.nav label{font-size:13px}
+}
+@media(max-width:800px){
+ .grid{grid-template-columns:1fr}.input{border:0;border-bottom:1px solid var(--rule)}
+ .intro,.nav{align-items:stretch;flex-direction:column}.intro{padding:19px 0}.intro p{font-size:15px}
+ .primary{align-self:start}.group{justify-content:space-between}.metrics{grid-template-columns:1fr 1fr;gap:14px}
+ .metrics>div:first-child{grid-column:1/-1}.stat{padding-left:10px}.stat strong{font-size:20px}
+ .brand{font-size:17px;gap:7px}.tag{letter-spacing:.4px;font-size:10px}.vehicle{height:82px}
+ .sheet{margin:14px 0}.sheet h2{font-size:23px}.small{font-size:13px}
+ .sheet dl,.facts{gap:8px}dt{letter-spacing:.45px;font-size:10px}.sheet dd{font-size:15px}
+ .report .line{align-items:start;flex-wrap:wrap}td{font-size:13px}
+}
+@media(max-width:410px){
+ .input,.report{padding:18px 12px}td:not(:first-child){font-size:12px}th{font-size:9px}
+ .pick{gap:3px}.nav select{min-width:0;padding:8px 5px}.nav button{padding:0 11px}
+ .brand svg{width:22px}.tag{max-width:82px;text-align:right}.sheet dd{font-size:14px}.stat strong{font-size:18px}
+}
+@media print{
+ @page{size:A4;margin:16mm}
+ body,header,.input{background:white;color:#111}
+ main,.wrap{width:100%}.grid{display:block;box-shadow:none;border:none}
+ .primary,.nav,.metrics,details,footer,.vehicle,.intro p,.input>.small,button{display:none}
+ .tag{color:#111}.input,.report,.intro{padding:12px 0}.input{border:0}.sheet{box-shadow:none}
+ .print{display:block}.status{border:1px solid;padding:10px}.sheet h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#8ee2cc" d="M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z"/><circle cx="16" cy="16" r="4" fill="#112f41"/></svg>Star Investigator</div>
+<span class="tag">Synthetic data only</span>
+</div></header>
+<main>
+<div class="intro line">
+<div><h1>Motor claim review</h1><p>Compare two recorded OCR runs and match the loss date to a policy period.</p></div>
+<button class="primary" id="print"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 9V3h12v6M6 18H2V9h20v9h-4M6 14h12v8H6zM17 12h2"/></svg>Print summary</button>
+</div>
+<div class="nav">
+<div class="group"><label for="sample">Test image</label>
+<div class="pick"><button aria-label="Previous image" id="prev">←</button><select id="sample"></select><button aria-label="Next image" id="next">→</button></div>
+</div>
+<div class="group"><label for="loss">Date of loss</label>
+<select id="loss">
+<option value="2025-10-12">12 Oct 2025</option>
+<option value="2026-10-12" selected>12 Oct 2026</option>
+<option value="2027-10-12">12 Oct 2027</option>
+</select></div>
+</div>
+<div class="grid" aria-live="polite">
+<section class="input">
+<div class="eyebrow">01 &nbsp; / &nbsp; Reference</div>
+<div class="line"><h2>Registration sample</h2><span class="small" id="counter"></span></div>
+<div class="sheet">
+<div class="serial">Fictional sample &nbsp; / &nbsp; <span id="serial"></span></div>
+<h2>Vehicle registration</h2>
+<svg class="vehicle" aria-hidden="true" viewBox="0 0 385 107" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-dasharray="3 4" stroke-width=".65" d="M7 92h371M79 20v83M303 20v83M22 13h337M22 6v88M359 6v88"/>
+<g stroke-width="2"><path fill="#e6efeb" d="M23 70 29 44 79 39 125 15Q140 9 197 11Q224 11 274 40L328 48Q350 51 356 64L359 76 335 80H30L20 77Z"/>
+<path fill="#fffef8" d="M88 40 130 19Q139 15 171 16L169 40ZM180 16Q208 11 258 40H178Z"/>
+<path d="m119 31-7 10 5 35M174 42v34M251 40q10 18 4 36M121 49h13M185 49h13M115 69h139M30 47l18 1-4 7H29M328 53l20 4 4 6h-16Z"/>
+<g fill="#fffef8"><circle cx="79" cy="73" r="22"/><circle cx="303" cy="73" r="22"/></g>
+<circle cx="79" cy="73" r="13"/><circle cx="303" cy="73" r="13"/>
+<circle cx="79" cy="73" r="4"/><circle cx="303" cy="73" r="4"/></g>
+</svg>
+<dl><div><dt>Vehicle number</dt><dd id="plate"></dd></div><div><dt>Registered on</dt><dd id="registered"></dd></div></dl>
+</div>
+<p class="small"><b id="format"></b><br>Illustration of the test fields. The original images contained only printed text.</p>
+</section>
+<section class="report">
+<div class="eyebrow">02 &nbsp; / &nbsp; Report preview</div>
+<h2>Extracted fields</h2>
+<table aria-label="Comparison of recorded report fields">
+<thead><tr><th>Field</th><th>Earlier run</th><th>Updated run</th></tr></thead>
+<tbody><tr><td>Vehicle no.</td><td id="oldPlate"></td><td id="newPlate"></td></tr>
+<tr><td>Reg. date</td><td id="oldDate"></td><td id="newDate"></td></tr></tbody>
+</table>
+<div class="status" id="match"></div>
+<h2>Policy period</h2>
+<dl class="facts"><div><dt>Date of loss</dt><dd id="when"></dd></div><div><dt>Matching policy</dt><dd id="policy"></dd></div></dl>
+<p class="small" id="policyNote"></p>
+</section>
+</div>
+<div class="metrics">
+<div><h2>Exact matches across 84 images</h2><p class="small">Earlier run → updated run. The same 18 fictional registrations appear in several formats.</p></div>
+<div class="stat"><p class="small">Vehicle number</p><strong id="vehicleStats"></strong></div>
+<div class="stat"><p class="small">Registration date</p><strong id="dateStats"></strong></div>
+</div>
+<details><summary>How to read these results</summary>
+<p>The samples come from two recorded runs of the report extractor. The updated pipeline used a second OCR pass and vehicle code checks. This page compares saved output fields with their reference values. It does not run OCR in the browser.</p>
+<p>Six examples used three typefaces and two resolutions each. Twelve more used two typefaces and two resolutions each. These small, generated text blocks cannot predict accuracy on customer scans.</p>
+<p>The two example policies cover calendar years 2025 and 2026. Try the 2027 loss date to see how an unmatched claim is flagged for manual review. The example makes no insurance decision.</p>
+</details>
+<footer>Offline demo &nbsp;·&nbsp; No uploads or account required &nbsp;·&nbsp; <a href="https://github.com/abhishekkumar009988/star-investigator-demo">Source and test notes</a></footer>
+<p class="print">Synthetic demonstration only. No claim or coverage decision. Recorded OCR fields and illustrative policy dates.</p>
+</main>
+<script>
+'use strict';
+// Reference number, date, typeface, DPI, earlier number/date, updated number/date.
+const rows = [
+    ["PB02AB1234","02/02/2025","Helvetica",110,"","02/02/2025","PB02AB1234","02/02/2025"],
+    ["PB02AB1234","02/02/2025","Helvetica",220,"BO02AB234","02/02/2025","PB02AB1234","02/02/2025"],
+    ["PB02AB1234","02/02/2025","Times-Roman",110,"PB02AB234","02/02/2025","PB02AB1234","02/02/2025"],
+    ["PB02AB1234","02/02/2025","Times-Roman",220,"","02/02/2025","PB02AB1234","02/02/2025"],
+    ["PB02AB1234","02/02/2025","Courier",110,"PB02ABL234","02/02/2025","PB02AB1234","02/02/2025"],
+    ["PB02AB1234","02/02/2025","Courier",220,"BO02ABL234","02/02/2025","PB02AB1234","02/02/2025"],
+    ["DL05BC9178","14/11/2022","Helvetica",110,"LO05BC978","","DL05BC9178","14/11/2022"],
+    ["DL05BC9178","14/11/2022","Helvetica",220,"LO05BC978","4/7/2022","DL05BC9178","14/11/2022"],
+    ["DL05BC9178","14/11/2022","Times-Roman",110,"","","DL05BC9178","14/11/2022"],
+    ["DL05BC9178","14/11/2022","Times-Roman",220,"LO05BC978","","DL05BC9178","14/11/2022"],
+    ["DL05BC9178","14/11/2022","Courier",110,"LO05BC978","","DL05BC9178","14/11/2022"],
+    ["DL05BC9178","14/11/2022","Courier",220,"","","DL05BC9178","14/11/2022"],
+    ["KA03MN4105","18/05/2021","Helvetica",110,"AO03MN405","","KA03MN4105","18/05/2021"],
+    ["KA03MN4105","18/05/2021","Helvetica",220,"AO03MN405","","KA03MN4105","18/05/2021"],
+    ["KA03MN4105","18/05/2021","Times-Roman",110,"AO03MN405","","KA03MN4105","18/05/2021"],
+    ["KA03MN4105","18/05/2021","Times-Roman",220,"","","KA03MN4105","18/05/2021"],
+    ["KA03MN4105","18/05/2021","Courier",110,"KA03MN405","","KA03MN4105","18/05/2021"],
+    ["KA03MN4105","18/05/2021","Courier",220,"","","KA03MN4105","18/05/2021"],
+    ["HR26CK0621","07/07/2019","Helvetica",110,"HR26CK062","","HR26CK0621","07/07/2019"],
+    ["HR26CK0621","07/07/2019","Helvetica",220,"HR26CK062","","HR26CK0621","07/07/2019"],
+    ["HR26CK0621","07/07/2019","Times-Roman",110,"HR26CK062","","HR26CK0621","07/07/2019"],
+    ["HR26CK0621","07/07/2019","Times-Roman",220,"HR26CK062","","HR26CK0621","07/07/2019"],
+    ["HR26CK0621","07/07/2019","Courier",110,"HR26CK062","","HR26CK0621","07/07/2019"],
+    ["HR26CK0621","07/07/2019","Courier",220,"HR26CK062","","HR26CK0621","07/07/2019"],
+    ["MH12XY8080","29/02/2024","Helvetica",110,"HI02XY8080","29/02/2024","MH12XY8080","29/02/2024"],
+    ["MH12XY8080","29/02/2024","Helvetica",220,"HI02XY8080","29/02/2024","MH12XY8080","29/02/2024"],
+    ["MH12XY8080","29/02/2024","Times-Roman",110,"HI02XY8080","29/02/2024","MH12XY8080","29/02/2024"],
+    ["MH12XY8080","29/02/2024","Times-Roman",220,"","29/02/2024","MH12XY8080","29/02/2024"],
+    ["MH12XY8080","29/02/2024","Courier",110,"HL02XY8080","29/02/2024","MH12XY8080","29/02/2024"],
+    ["MH12XY8080","29/02/2024","Courier",220,"HL02XXY8080","29/02/2024","MH12XY8080","29/02/2024"],
+    ["UP16GH4529","13/04/2020","Helvetica",110,"UP06GH4529","3/04/2020","UP16GH4529","13/04/2020"],
+    ["UP16GH4529","13/04/2020","Helvetica",220,"UP76GH4529","3/04/2020","UP16GH4529","13/04/2020"],
+    ["UP16GH4529","13/04/2020","Times-Roman",110,"PL06GH4529","3/04/2020","UP16GH4529","13/04/2020"],
+    ["UP16GH4529","13/04/2020","Times-Roman",220,"PL06GH4529","3/04/2020","UP16GH4529","13/04/2020"],
+    ["UP16GH4529","13/04/2020","Courier",110,"PL06GH4529","3/04/2020","UP16GH4529","13/04/2020"],
+    ["UP16GH4529","13/04/2020","Courier",220,"PL06GH4529","3/04/2020","UP16GH4529","13/04/2020"],
+    ["GJ01RK2974","16/09/2021","Helvetica-Bold",130,"GJ04RK2974","","GJ01RK2974","16/09/2021"],
+    ["GJ01RK2974","16/09/2021","Helvetica-Bold",190,"GJ00IRK2974","","GJ01RK2974","16/09/2021"],
+    ["GJ01RK2974","16/09/2021","Times-Bold",130,"GJ00RK2974","","GJ01RK2974","16/09/2021"],
+    ["GJ01RK2974","16/09/2021","Times-Bold",190,"","","GJ01RK2974","16/09/2021"],
+    ["TN09VS6185","05/03/2018","Helvetica-Bold",130,"TN09VS685","","TN09VS6185","05/03/2018"],
+    ["TN09VS6185","05/03/2018","Helvetica-Bold",190,"NO09VS685","","TN09VS6185","05/03/2018"],
+    ["TN09VS6185","05/03/2018","Times-Bold",130,"TN09VS685","","TN09VS6185","05/03/2018"],
+    ["TN09VS6185","05/03/2018","Times-Bold",190,"TN09VS685","","TN09VS6185","05/03/2018"],
+    ["RJ14LB5273","26/02/2020","Helvetica-Bold",130,"RJ04LB5273","26/02/2020","RJ14LB5273","26/02/2020"],
+    ["RJ14LB5273","26/02/2020","Helvetica-Bold",190,"JI04LB5273","26/02/2020","RJ14LB5273","26/02/2020"],
+    ["RJ14LB5273","26/02/2020","Times-Bold",130,"RJ04LB5273","26/02/2020","RJ14LB5273","26/02/2020"],
+    ["RJ14LB5273","26/02/2020","Times-Bold",190,"JL04LB5273","26/02/2020","RJ14LB5273","26/02/2020"],
+    ["WB06EX4829","01/12/2023","Helvetica-Bold",130,"WB06EX4829","","WB06EX4829","01/12/2023"],
+    ["WB06EX4829","01/12/2023","Helvetica-Bold",190,"BO06EX4829","","WB06EX4829","01/12/2023"],
+    ["WB06EX4829","01/12/2023","Times-Bold",130,"WB06EX4829","","WB06EX4829","01/12/2023"],
+    ["WB06EX4829","01/12/2023","Times-Bold",190,"WB06EX4829","","WB06EX4829","01/12/2023"],
+    ["KL07CR4908","09/11/2017","Helvetica-Bold",130,"KL07CR4908","","KL07CR4908","09/11/2017"],
+    ["KL07CR4908","09/11/2017","Helvetica-Bold",190,"LO07CR4908","","KL07CR4908","09/11/2017"],
+    ["KL07CR4908","09/11/2017","Times-Bold",130,"KL07CR4908","","KL07CR4908","09/11/2017"],
+    ["KL07CR4908","09/11/2017","Times-Bold",190,"KL07CR4908","","KL07CR4908","09/11/2017"],
+    ["CH01FT2345","03/10/2021","Helvetica-Bold",130,"CH00FT2345","","CH01FT2345","03/10/2021"],
+    ["CH01FT2345","03/10/2021","Helvetica-Bold",190,"CH00IFT2345","","CH01FT2345","03/10/2021"],
+    ["CH01FT2345","03/10/2021","Times-Bold",130,"CH00FT2345","","CH01FT2345","03/10/2021"],
+    ["CH01FT2345","03/10/2021","Times-Bold",190,"","","CH01FT2345","03/10/2021"],
+    ["OD02AM1726","22/08/2016","Helvetica-Bold",130,"OD02AM726","","OD02AM1726","22/08/2016"],
+    ["OD02AM1726","22/08/2016","Helvetica-Bold",190,"OD02AM726","","OD02AM1726","22/08/2016"],
+    ["OD02AM1726","22/08/2016","Times-Bold",130,"OD02AM726","","OD02AM1726","22/08/2016"],
+    ["OD02AM1726","22/08/2016","Times-Bold",190,"OD02AM726","","OD02AM1726","22/08/2016"],
+    ["MP04NV8962","15/01/2022","Helvetica-Bold",130,"MP04NV8962","","MP04NV8962","15/01/2022"],
+    ["MP04NV8962","15/01/2022","Helvetica-Bold",190,"PO04NV8962","","MP04NV8962","15/01/2022"],
+    ["MP04NV8962","15/01/2022","Times-Bold",130,"MP04NV8962","","MP04NV8962","15/01/2022"],
+    ["MP04NV8962","15/01/2022","Times-Bold",190,"MP04NV8962","","MP04NV8962","15/01/2022"],
+    ["TS08HT5736","20/05/2019","Helvetica-Bold",130,"TS08HT5736","","TS08HT5736","20/05/2019"],
+    ["TS08HT5736","20/05/2019","Helvetica-Bold",190,"SO08HT5736","","TS08HT5736","20/05/2019"],
+    ["TS08HT5736","20/05/2019","Times-Bold",130,"TS08HT5736","","TS08HT5736","20/05/2019"],
+    ["TS08HT5736","20/05/2019","Times-Bold",190,"SO08HT5736","","TS08HT5736","20/05/2019"],
+    ["AP31BD3128","29/02/2020","Helvetica-Bold",130,"AP03BD328","29/02/2020","AP31BD3128","29/02/2020"],
+    ["AP31BD3128","29/02/2020","Helvetica-Bold",190,"AP03BD328","29/02/2020","AP31BD3128","29/02/2020"],
+    ["AP31BD3128","29/02/2020","Times-Bold",130,"AP03BD328","29/02/2020","AP31BD3128","29/02/2020"],
+    ["AP31BD3128","29/02/2020","Times-Bold",190,"AP03IBD328","29/02/2020","AP31BD3128","29/02/2020"],
+    ["UK07KL9532","11/09/2024","Helvetica-Bold",130,"UK07KL9532","","UK07KL9532","11/09/2024"],
+    ["UK07KL9532","11/09/2024","Helvetica-Bold",190,"KO07KL9532","","UK07KL9532","11/09/2024"],
+    ["UK07KL9532","11/09/2024","Times-Bold",130,"UK07KL9532","","UK07KL9532","11/09/2024"],
+    ["UK07KL9532","11/09/2024","Times-Bold",190,"UK07KL9532","","UK07KL9532","11/09/2024"],
+    ["AS01CD7081","28/12/2018","Helvetica-Bold",130,"AS00CD708","","AS01CD7081","28/12/2018"],
+    ["AS01CD7081","28/12/2018","Helvetica-Bold",190,"AS00CD708","","AS01CD7081","28/12/2018"],
+    ["AS01CD7081","28/12/2018","Times-Bold",130,"AS00CD708","","AS01CD7081","28/12/2018"],
+    ["AS01CD7081","28/12/2018","Times-Bold",190,"","","AS01CD7081","28/12/2018"]
+];
+const el = id => document.getElementById(id);
+const set = (id, value) => { el(id).textContent = value; };
+const samples = el('sample');
+const losses = el('loss');
+const periods = [
+  {name:'Previous', start:'2025-01-01', end:'2025-12-31'},
+  {name:'Current', start:'2026-01-01', end:'2026-12-31'}
+];
+function periodFor(day) {
+  const found = periods.filter(p => p.start <= day && day <= p.end);
+  return found.length === 1 ? found[0] : null;
+}
+function matches(column) {
+  return rows.filter(row => row[column] === row[column % 2]).length;
+}
+function totals(id, field) {
+  set(id, matches(field + 4) + ' / ' + rows.length + ' → ');
+  const after = document.createElement('span');
+  after.textContent = matches(field + 6) + ' / ' + rows.length;
+  el(id).append(after);
+}
+function render() {
+  const i = samples.selectedIndex;
+  const [plate, date, font, dpi, before, oldDate, after, newDate] = rows[i];
+  set('counter', (i + 1) + ' of ' + rows.length);
+  set('serial', 'RC-' + String(i + 1).padStart(3,'0'));
+  set('format', font + '  ·  ' + dpi + ' dpi');
+  set('plate', plate);
+  set('registered', date);
+  for (const [id, value, expected] of [['oldPlate',before,plate],['oldDate',oldDate,date]]) {
+    set(id, value || 'Missing');
+    el(id).classList.toggle('changed', value !== expected && !!value);
+  }
+  set('newPlate', after || 'Missing');
+  set('newDate', newDate || 'Missing');
+  const count = Number(plate === after) + Number(date === newDate);
+  const policy = periodFor(losses.value);
+  set('when', losses.selectedOptions[0].textContent);
+  set('policy', policy ? policy.name + ' · ' + policy.start.slice(0,4) : 'No match');
+  set('policyNote', policy
+    ? 'The loss falls within the ' + policy.name.toLowerCase() + ' policy period, 1 Jan to 31 Dec ' + policy.start.slice(0,4) + '.'
+    : 'Neither example policy includes this date. Check the policy documents before proceeding.');
+  el('match').classList.toggle('warn', count !== 2 || !policy);
+  set('match', count + ' of 2 fields match' + (count !== 2 || !policy ? ' · Manual review required' : ' the reference'));
+}
+rows.forEach((row, i) => samples.add(new Option('Image ' + String(i + 1).padStart(2,'0'), i)));
+function step(by) {
+  samples.selectedIndex = (samples.selectedIndex + by + rows.length) % rows.length;
+  render();
+}
+el('prev').onclick = () => step(-1);
+el('next').onclick = () => step(1);
+el('print').onclick = () => window.print();
+samples.onchange = losses.onchange = render;
+totals('vehicleStats', 0);
+totals('dateStats', 1);
+samples.selectedIndex = 1;
+render();
+</script>
+</body>
+</html>
